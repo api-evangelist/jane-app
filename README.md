@@ -66,7 +66,7 @@
 
 Jane is a cloud-based practice management platform for health and wellness clinics, headquartered in North Vancouver, Canada, with regional data residency across Canada, the USA, the United Kingdom, and Australia. Jane combines online booking, scheduling, charting and clinical documentation (including AI-assisted notes), insurance billing, payments, patient intake, a patient mobile app, and telehealth in a single system used by interdisciplinary clinics — physiotherapy, massage therapy, chiropractic, counselling, midwifery, and more. The Jane Developer Platform (developers.jane.app) exposes a documented REST API that lets approved Technology Partners build "Jane Extensions" — practitioner-authorized integrations that read and write clinic data. Authentication is OAuth 2.0 with PKCE over OpenID Connect (Keycloak realms), using RS256 JWT bearer access tokens and granular scopes (e.g. observations:read). The API is date-versioned in the URL path and is per-clinic (https://<clinic>/api/YYYY-MM-DD/), covering patients, appointments, locations, staff, disciplines, treatments, medical records (observations, care plans, medications), document uploads, webhooks, and extension management. Jane is not FHIR/HL7-based: it is a proprietary REST practice-management API rather than a SMART-on-FHIR EHR interoperability surface.
 
-**Areas:** Healthcare · Canada · Practice Management · Electronic Health Records · Scheduling · Clinical Documentation · Telehealth · Health and Wellness · REST API · Authentication · Webhook
+**Areas:** Healthcare · Canada · Practice Management · Electronic Health Records · Scheduling · Clinical Documentation · Telehealth · Health and Wellness · REST API · OAuth · Webhook · Authentication
 
 ## Jane on APIs.io
 
@@ -93,8 +93,8 @@ Everything profiled for Jane is published on APIs.io rather than in this reposit
 - [Jane Patients API](https://apis.io/apis/jane-app/jane-app-patients-api/) — The Patients API from Jane — 3 operation(s) for patients.
 - [Jane Treatments API](https://apis.io/apis/jane-app/jane-app-treatments-api/) — The Treatments API from Jane — 2 operation(s) for treatments.
 - [Jane Webhooks API](https://apis.io/apis/jane-app/jane-app-webhooks-api/) — The Webhooks API from Jane — 2 operation(s) for webhooks.
-- [Jane Care Plans API](https://apis.io/apis/jane-app/jane-app-care-plans-api/) — The Care Plans API from Jane — 4 operation(s) for care plans.
-- [Jane Staff Members API](https://apis.io/apis/jane-app/jane-app-staff-members-api/) — The Staff Members API from Jane — 2 operation(s) for staff members.
+- [Jane Care Plans API](https://apis.io/apis/jane-app/jane-app-care-plans-api/) — The Care Plans API from Jane, for care plans.
+- [Jane Staff Members API](https://apis.io/apis/jane-app/jane-app-staff-members-api/) — The Staff Members API from Jane, for staff members.
 
 ### Published properties
 
@@ -116,7 +116,44 @@ Model Context Protocol servers that expose the API to agents.
 
 Which operations an agent can call, which act, and which need a human in the loop.
 
-- [Jane App Agentic Access](https://apis.io/agentic-access/jane-app/jane-app-agentic-access/)
+- [Jane Agentic Access](https://apis.io/agentic-access/jane-app/jane-app-agentic-access/)
+
+#### JSON Schema (41)
+
+The data models the API reads and writes.
+
+- [appointment](https://apis.io/schemas/jane-app/jane-app-appointment/)
+- [AppointmentsResponse](https://apis.io/schemas/jane-app/jane-app-appointments-response/)
+- [CarePlan](https://apis.io/schemas/jane-app/jane-app-care-plan/)
+- [CarePlanActivity](https://apis.io/schemas/jane-app/jane-app-care-plan-activity/)
+- [CarePlansResponse](https://apis.io/schemas/jane-app/jane-app-care-plans-response/)
+- [CatalogExtension](https://apis.io/schemas/jane-app/jane-app-catalog-extension/)
+- [CatalogExtensionsResponse](https://apis.io/schemas/jane-app/jane-app-catalog-extensions-response/)
+- [CompanyDetails](https://apis.io/schemas/jane-app/jane-app-company/)
+- [Create Care Plan Activity Request](https://apis.io/schemas/jane-app/jane-app-create-care-plan-activity-request/)
+- [Create Medication Request](https://apis.io/schemas/jane-app/jane-app-create-medication-request/)
+- [Create Observation Request](https://apis.io/schemas/jane-app/jane-app-create-observation-request/)
+- [Discipline](https://apis.io/schemas/jane-app/jane-app-discipline/)
+- [DisciplinesResponse](https://apis.io/schemas/jane-app/jane-app-disciplines-response/)
+- [Document Uploads Request](https://apis.io/schemas/jane-app/jane-app-document-uploads-request/)
+- [Document Uploads Response](https://apis.io/schemas/jane-app/jane-app-document-uploads-response/)
+- [Extension](https://apis.io/schemas/jane-app/jane-app-extension/)
+- [ExtensionDeleteResponse](https://apis.io/schemas/jane-app/jane-app-extension-delete-response/)
+- [ExtensionRequest](https://apis.io/schemas/jane-app/jane-app-extension-request/)
+- [ExtensionsResponse](https://apis.io/schemas/jane-app/jane-app-extensions-response/)
+- [Location](https://apis.io/schemas/jane-app/jane-app-location/)
+- [Locations](https://apis.io/schemas/jane-app/jane-app-locations/)
+- [Medication](https://apis.io/schemas/jane-app/jane-app-medication/)
+- [Medication History Response](https://apis.io/schemas/jane-app/jane-app-medication-history-response/)
+- [MedicationsResponse](https://apis.io/schemas/jane-app/jane-app-medications-response/)
+- [Observation](https://apis.io/schemas/jane-app/jane-app-observation/)
+- …and 16 more published on APIs.io
+
+#### JSON-LD (1)
+
+Linked-data contexts for the provider's vocabulary.
+
+- [Jane App Context](https://apis.io/jsonld/jane-app/jane-app-context/)
 
 #### Collections (1)
 
@@ -124,32 +161,58 @@ Postman and Open Collection request collections.
 
 - [JDP API](https://apis.io/collections/jane-app/open-jane-app-jdp/)
 
-#### Overlays (1)
+#### Overlays (15)
 
 OpenAPI overlays, including conversational phrasing for each operation.
 
-- [Jane App Jdp Overlay](https://apis.io/overlays/jane-app/jane-app-jdp-overlay/)
+- [Jane Appointments Api Phrasing Overlay](https://apis.io/overlays/jane-app/jane-app-appointments-api-phrasing-overlay/)
+- [Jane Care Plans Api Phrasing Overlay](https://apis.io/overlays/jane-app/jane-app-care-plans-api-phrasing-overlay/)
+- [Jane Catalog Api Phrasing Overlay](https://apis.io/overlays/jane-app/jane-app-catalog-api-phrasing-overlay/)
+- [Jane Company Api Phrasing Overlay](https://apis.io/overlays/jane-app/jane-app-company-api-phrasing-overlay/)
+- [Jane Disciplines Api Phrasing Overlay](https://apis.io/overlays/jane-app/jane-app-disciplines-api-phrasing-overlay/)
+- [Jane Documentuploads Api Phrasing Overlay](https://apis.io/overlays/jane-app/jane-app-documentuploads-api-phrasing-overlay/)
+- [Jane Extensions Api Phrasing Overlay](https://apis.io/overlays/jane-app/jane-app-extensions-api-phrasing-overlay/)
+- [Jane Jdp Overlay](https://apis.io/overlays/jane-app/jane-app-jdp-overlay/)
+- [Jane Locations Api Phrasing Overlay](https://apis.io/overlays/jane-app/jane-app-locations-api-phrasing-overlay/)
+- [Jane Medications Api Phrasing Overlay](https://apis.io/overlays/jane-app/jane-app-medications-api-phrasing-overlay/)
+- [Jane Observations Api Phrasing Overlay](https://apis.io/overlays/jane-app/jane-app-observations-api-phrasing-overlay/)
+- [Jane Patients Api Phrasing Overlay](https://apis.io/overlays/jane-app/jane-app-patients-api-phrasing-overlay/)
+- [Jane Staff Members Api Phrasing Overlay](https://apis.io/overlays/jane-app/jane-app-staff-members-api-phrasing-overlay/)
+- [Jane Treatments Api Phrasing Overlay](https://apis.io/overlays/jane-app/jane-app-treatments-api-phrasing-overlay/)
+- [Jane Webhooks Api Phrasing Overlay](https://apis.io/overlays/jane-app/jane-app-webhooks-api-phrasing-overlay/)
+
+#### Governance rules (1)
+
+Spectral rulesets for the provider's contracts.
+
+- [Jane API Rules](https://apis.io/rules/jane-app/jane-app-rules/)
 
 #### Security (3)
 
 Authentication, trust centre, and vulnerability disclosure.
 
-- [Jane App Authentication](https://apis.io/security/jane-app/jane-app-authentication/)
-- [Jane App Domain Security](https://apis.io/security/jane-app/jane-app-domain-security/)
-- [Jane App Trust Center](https://apis.io/security/jane-app/jane-app-trust-center/)
+- [Jane Authentication](https://apis.io/security/jane-app/jane-app-authentication/)
+- [Jane Domain Security](https://apis.io/security/jane-app/jane-app-domain-security/)
+- [Jane Trust Center](https://apis.io/security/jane-app/jane-app-trust-center/)
 
 #### OAuth scopes (1)
 
 The permissions the API asks for.
 
-- [Jane App Scopes](https://apis.io/scopes/jane-app/jane-app-scopes/)
+- [Jane Scopes](https://apis.io/scopes/jane-app/jane-app-scopes/)
 
 #### Plans and pricing (2)
 
 Published plans, tiers and prices.
 
-- [Jane App Plans Pricing](https://apis.io/plans/jane-app/jane-app-plans-pricing/)
-- [Jane App Price Estimates](https://apis.io/plans/jane-app/jane-app-price-estimates/)
+- [Jane Plans Pricing](https://apis.io/plans/jane-app/jane-app-plans-pricing/)
+- [Jane Price Estimates](https://apis.io/plans/jane-app/jane-app-price-estimates/)
+
+#### FinOps (1)
+
+What the API costs to run, by operation.
+
+- [Jane Finops](https://apis.io/finops/jane-app/jane-app-finops/)
 
 ## Where to find this API
 
@@ -171,18 +234,18 @@ Links to the company's own pages. This repository publishes no copy of their spe
 
 ## API Evangelist rating
 
-**Kin Score 58.2** — strong · rubric 0.25.0 · scored 2026-10-23
+**Kin Score 62.1** — strong · rubric 0.30.0 · scored 2026-12-05
 
 | Facet | Score |
 |---|---|
 | Discoverability | 64.3 |
-| Contract quality | 60.1 |
-| Contract governance | 18.2 |
-| Operational transparency | 36.8 |
-| Developer ergonomics | 47.0 |
-| Access clarity | 78.9 |
+| Contract quality | 58.3 |
+| Contract governance | 31.8 |
+| Operational transparency | 35.7 |
+| Developer ergonomics | 55.4 |
+| Access clarity | 89.4 |
 
-**Agent readiness 51.9** — agent-ready (gated down from agent-native)
+**Agent readiness 49.5** — agent-ready (gated down from agent-native)
 
 | Agent-readiness dimension | Result |
 |---|---|
@@ -193,12 +256,12 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | Auth Clarity | served (partial credit) |
 | Idempotency | — |
 | Error Semantics | verified |
-| OpenAPI Examples | verified |
+| OpenAPI Examples | partial |
 | Rate Limit Signal | verified |
-| Event Surface Described | yes |
+| Event Surface Described | verified |
 | Agent Skills | derived (partial credit) |
 | Well Known Catalog | — |
-| Consent Identity | — |
+| Consent Identity | signal |
 | Agent Card | — |
 | Dry Run Mode | — |
 | Delegated Identity | served (partial credit) |
@@ -207,8 +270,13 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | Agentic Commerce | — |
 | Pagination Ratio | partial |
 | Operation Distinctiveness | distinct |
+| MCP Tool Quality | na |
+| Onboarding Descriptor | — |
+| Dns Aid Index | na |
+| Markdown Negotiation | na |
+| Unattended Agent Grants | na |
 
-**Regulatory alignment 47.7** — Health
+**Regulatory alignment 41.4** — Health
 
 The rubric is published at [github.com/api-evangelist/kin-score](https://github.com/api-evangelist/kin-score). The per-check breakdown behind these numbers — which checks were earned, partial or missed — along with score history and how this provider compares to its peers, is available at [apis.io/providers/jane-app/](https://apis.io/providers/jane-app/).
 
